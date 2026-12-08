@@ -158,9 +158,9 @@ function decideAdaptive(asset: Asset, t: number, v: AssetView, _o: bigint, _cl: 
   const score = m1 * 0.2 + m4 * 0.3 + m12 * 0.3 + m24 * 0.2;
 
   // Entry: positive momentum across short and medium horizons, above fee hurdle
-  const buySignal = m4 > 0.001 && m12 > 0.0005 && m1 >= -0.001 && score > 0.0015;
+  const buySignal = m4 > 0.001 && m12 > 0.0005 && m24 > -0.002 && m1 >= -0.001 && score > 0.0015;
   // Exit: momentum turns down or short-term reversal
-  const sellSignal = (m4 < -0.001 && m1 < 0) || m12 < -0.003 || score < -0.001;
+  const sellSignal = (m4 < -0.001 && m1 < 0) || m12 < -0.003 || (m24 < -0.005 && score < 0) || score < -0.001;
 
   if (!v.held) {
     // Only buy if this asset is the best among universe by score at this moment
